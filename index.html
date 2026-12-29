@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14213d">
+  <title>FacturePro - Gestion de factures</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">F</div>
+        <span>Facture<span class="brand-light">Pro</span></span>
+      </div>
+
+      <nav>
+        <a href="#" class="nav-link active" data-page="dashboard">▦ Tableau de bord</a>
+        <a href="#" class="nav-link" data-page="invoices">▤ Mes factures</a>
+        <a href="#" class="nav-link" data-page="clients">♙ Clients</a>
+        <a href="#" class="nav-link" data-page="products">▣ Produits</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span>Version 1.0</span>
+        <strong>Gestion simplifiée</strong>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ESPACE DE GESTION</p>
+          <h1>Tableau de bord</h1>
+        </div>
+        <button class="primary-btn" id="newInvoiceBtn">+ Nouvelle facture</button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">BIENVENUE SUR FACTUREPRO</p>
+          <h2>Gérez votre activité simplement.</h2>
+          <p>Créez, organisez et suivez vos factures en un seul endroit.</p>
+        </div>
+        <div class="welcome-symbol">F</div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card">
+          <div class="stat-icon blue">▤</div>
+          <p>Total des factures</p>
+          <h3 id="totalInvoices">0</h3>
+          <small>Factures enregistrées</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon green">↗</div>
+          <p>Montant total</p>
+          <h3 id="totalAmount">0 FCFA</h3>
+          <small>Montant des factures</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon orange">◷</div>
+          <p>En attente</p>
+          <h3 id="pendingInvoices">0</h3>
+          <small>Factures non réglées</small>
+        </article>
+      </section>
+
+      <section class="invoice-section">
+        <div class="section-heading">
+          <div>
+            <h2>Factures récentes</h2>
+            <p>Retrouvez vos dernières opérations.</p>
+          </div>
+          <button class="secondary-btn" id="viewAllBtn">Voir tout</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>N° FACTURE</th>
+                <th>CLIENT</th>
+                <th>DATE</th>
+                <th>MONTANT</th>
+                <th>STATUT</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceList">
+              <tr id="emptyRow">
+                <td colspan="5" class="empty-state">
+                  <div class="empty-icon">▤</div>
+                  <strong>Aucune facture pour le moment</strong>
+                  <p>Créez votre première facture pour commencer.</p>
+                  <button class="primary-btn" id="emptyNewInvoiceBtn">Créer une facture</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>FacturePro © 2026 — Votre gestion, simplifiée.</footer>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="invoiceModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">NOUVELLE OPÉRATION</p>
+          <h2>Créer une facture</h2>
+        </div>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+
+      <form id="invoiceForm">
+        <label for="clientName">Nom du client</label>
+        <input id="clientName" type="text" placeholder="Ex : Jean Dupont" required>
+
+        <label for="invoiceAmount">Montant (FCFA)</label>
+        <input id="invoiceAmount" type="number" min="1" placeholder="Ex : 25000" required>
+
+        <label for="invoiceDate">Date</label>
+        <input id="invoiceDate" type="date" required>
+
+        <label for="invoiceStatus">Statut</label>
+        <select id="invoiceStatus">
+          <option value="En attente">En attente</option>
+          <option value="Payée">Payée</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelBtn">Annuler</button>
+          <button type="submit" class="primary-btn">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
